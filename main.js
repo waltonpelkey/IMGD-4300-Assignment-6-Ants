@@ -32,7 +32,9 @@ struct Vant {
   dir: f32,
   flag: f32,
   birthDir: f32,
-  shy: f32
+  shy: f32,
+  pad0: f32,
+  pad1: f32
 }
 
 @group(0) @binding(0) var<storage, read_write> vants: array<Vant>;
@@ -239,7 +241,7 @@ fn cs(@builtin(global_invocation_id) cell:vec3u)  {
   render[ pIndex ] = 1.;
 }`
  
-const NUM_PROPERTIES = 6 // x, y, dir, flag, birthDir, shy
+const NUM_PROPERTIES = 8 // x, y, dir, flag, birthDir, shy, pad0, pad1
 const POSITION_PROPERTIES = 2
 const DIRECTION_HISTORY_PROPERTIES = 4
 const pheromones   = new Float32Array( W*H ) // hold pheromone data
@@ -257,6 +259,8 @@ for( let i = 0; i < NUM_AGENTS * NUM_PROPERTIES; i+= NUM_PROPERTIES ) {
   vants[ i+3 ] = Math.round( Math.random()  ) // vant behavior type 
   vants[ i+4 ] = Math.round( Math.random() ) // birth direction
   vants[ i+5 ] = Math.round( Math.random() ) // shy trait: 1 flees nearby vants, 0 moves toward them
+  vants[ i+6 ] = 0 // padding
+  vants[ i+7 ] = 0 // padding
   positions[ vantIndex * POSITION_PROPERTIES ] = vants[ i ]
   positions[ vantIndex * POSITION_PROPERTIES + 1 ] = vants[ i+1 ]
   direction_history[ vantIndex * DIRECTION_HISTORY_PROPERTIES ] = vants[ i+2 ]
